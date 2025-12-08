@@ -1,0 +1,159 @@
+{
+  "over_provisioning": {
+    "positive": [
+      {
+        "data": {
+          "ResourceId": "gcp-vm-001",
+          "ProviderName": "GCP",
+          "ServiceName": "Compute Engine",
+          "ResourceType": "n1-standard-4",
+          "AvgCPUUsage": 0.08,
+          "AvgMemoryUsage": 0.15,
+          "TotalHourlyCost": 0.19,
+          "ConsecutiveHours": 168
+        },
+        "judgment": "과다 프로비저닝",
+        "reasoning": "CPU 8%, Memory 15%로 연속 168시간(7일) 저사용. n1-standard-2로 다운사이징 시 약 50% 비용 절감 가능.",
+        "recommended_action": "n1-standard-4 → n1-standard-2 다운사이징",
+        "estimated_monthly_savings_usd": 68.4
+      },
+      {
+        "data": {
+          "ResourceId": "aws-ec2-002",
+          "ProviderName": "AWS",
+          "ServiceName": "Amazon EC2",
+          "ResourceType": "m5.xlarge",
+          "PredictedCPUClass": "Low",
+          "PredictedMemoryClass": "Low",
+          "TotalHourlyCost": 0.192,
+          "ConsecutiveHours": 72
+        },
+        "judgment": "과다 프로비저닝",
+        "reasoning": "ML 모델 예측 결과 CPU/Memory 모두 Low 등급. 72시간 지속으로 다운사이징 권장.",
+        "recommended_action": "m5.xlarge → m5.large 다운사이징",
+        "estimated_monthly_savings_usd": 69.12
+      },
+      {
+        "data": {
+          "ResourceId": "gcp-vm-003",
+          "ProviderName": "GCP",
+          "ServiceName": "Compute Engine",
+          "ResourceType": "e2-standard-8",
+          "AvgCPUUsage": 0.05,
+          "AvgMemoryUsage": 0.12,
+          "TotalHourlyCost": 0.268,
+          "ConsecutiveHours": 240
+        },
+        "judgment": "과다 프로비저닝",
+        "reasoning": "CPU 5%, Memory 12%로 10일간 극심한 저사용. 스펙 대폭 축소 필요.",
+        "recommended_action": "e2-standard-8 → e2-standard-2 다운사이징",
+        "estimated_monthly_savings_usd": 144.72
+      }
+    ],
+    "negative": [
+      {
+        "data": {
+          "ResourceId": "gcp-vm-101",
+          "ProviderName": "GCP",
+          "ServiceName": "Compute Engine",
+          "ResourceType": "n1-standard-2",
+          "AvgCPUUsage": 0.65,
+          "AvgMemoryUsage": 0.58,
+          "TotalHourlyCost": 0.095,
+          "ConsecutiveHours": 0
+        },
+        "judgment": "정상",
+        "reasoning": "CPU 65%, Memory 58%로 적정 사용률 유지. 현재 스펙 유지 권장."
+      },
+      {
+        "data": {
+          "ResourceId": "aws-ec2-102",
+          "ProviderName": "AWS",
+          "ServiceName": "Amazon EC2",
+          "ResourceType": "t3.medium",
+          "PredictedCPUClass": "Medium",
+          "PredictedMemoryClass": "High",
+          "TotalHourlyCost": 0.0416,
+          "ConsecutiveHours": 0
+        },
+        "judgment": "정상",
+        "reasoning": "CPU Medium, Memory High 등급으로 적정 사용 중."
+      }
+    ]
+  },
+  "unused_resources": {
+    "positive": [
+      {
+        "data": {
+          "ResourceId": "aws-ri-001",
+          "ProviderName": "AWS",
+          "ServiceName": "Amazon EC2",
+          "ResourceType": "Reserved Instance",
+          "CommitmentDiscountStatus": "Unused",
+          "TotalHourlyCost": 0.45,
+          "ConsecutiveZeroHours": null
+        },
+        "judgment": "미사용 (Commitment Unused)",
+        "reasoning": "Reserved Instance 구매 후 미사용 상태. 비용만 발생하고 실제 사용 없음.",
+        "recommended_action": "RI Marketplace 판매 또는 다른 워크로드에 재할당",
+        "estimated_monthly_savings_usd": 324.0
+      },
+      {
+        "data": {
+          "ResourceId": "gcp-disk-002",
+          "ProviderName": "GCP",
+          "ServiceName": "Persistent Disk",
+          "ResourceType": "pd-standard",
+          "CommitmentDiscountStatus": null,
+          "TotalHourlyCost": 0,
+          "ConsecutiveZeroHours": 240
+        },
+        "judgment": "미사용 (Idle)",
+        "reasoning": "240시간(10일) 동안 Zero Usage. 분리된 디스크로 추정.",
+        "recommended_action": "스냅샷 백업 후 삭제",
+        "estimated_monthly_savings_usd": 0
+      },
+      {
+        "data": {
+          "ResourceId": "aws-eip-003",
+          "ProviderName": "AWS",
+          "ServiceName": "Amazon VPC",
+          "ResourceType": "Elastic IP",
+          "CommitmentDiscountStatus": null,
+          "TotalHourlyCost": 0.005,
+          "ConsecutiveZeroHours": 720
+        },
+        "judgment": "미사용 (Idle)",
+        "reasoning": "30일간 미사용 Elastic IP. 연결된 인스턴스 없음.",
+        "recommended_action": "즉시 릴리스",
+        "estimated_monthly_savings_usd": 3.6
+      }
+    ],
+    "negative": [
+      {
+        "data": {
+          "ResourceId": "aws-ebs-101",
+          "ProviderName": "AWS",
+          "ServiceName": "Amazon EBS",
+          "ResourceType": "gp3",
+          "TotalHourlyCost": 0.08,
+          "ConsecutiveZeroHours": 0
+        },
+        "judgment": "정상",
+        "reasoning": "지속적으로 비용 발생, I/O 활동 있음. 활성 사용 중."
+      },
+      {
+        "data": {
+          "ResourceId": "gcp-sql-102",
+          "ProviderName": "GCP",
+          "ServiceName": "Cloud SQL",
+          "ResourceType": "db-n1-standard-2",
+          "TotalHourlyCost": 0.12,
+          "ConsecutiveZeroHours": 0
+        },
+        "judgment": "정상",
+        "reasoning": "데이터베이스 활성 상태, 쿼리 처리 중."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+## 분석 요청
+
+아래는 신규 클라우드 리소스 데이터입니다.
+위에서 학습한 패턴 기준으로 분석하여 다음을 수행하세요:
+
+1. **패턴 탐지**: 각 리소스가 낭비 패턴에 해당하는지 판단
+2. **판단 근거**: 왜 그렇게 판단했는지 설명
+3. **최적화 제안**: 구체적인 조치 방안 제시
+4. **예상 절감액**: 월간 예상 절감 금액 (USD)
+   - 계산식: TotalHourlyCost × 720 × 낭비비율
+   - 단위: 반드시 월간(Monthly) USD
+   - 연간 아님! 월간으로 계산할 것
+5. **우선순위**: High/Medium/Low 분류
+
+### 신규 데이터
+{test_data}
+
+### 출력 형식
+반드시 아래 JSON 형식으로만 응답하세요. 다른 텍스트 없이 JSON만 출력하세요:
+
+{
+  "analysis_summary": {
+    "total_analyzed": 0,
+    "over_provisioned_count": 0,
+    "unused_count": 0,
+    "normal_count": 0,
+    "estimated_monthly_savings_usd": 0.0
+  },
+  "resource_analysis": [
+    {
+      "resource_id": "string",
+      "provider": "GCP | AWS",
+      "pattern_detected": "over_provisioned | unused | normal",
+      "confidence": "High | Medium | Low",
+      "reasoning": "string",
+      "recommended_action": "string",
+      "estimated_monthly_savings_usd": 0.0,
+      "priority": "High | Medium | Low",
+      "risk_level": "Low | Medium | High"
+    }
+  ],
+  "top_recommendations": [
+    "우선 조치 사항 1",
+    "우선 조치 사항 2",
+    "우선 조치 사항 3"
+  ]
+}
+```
+
+---
+
+## 📁 최종 구조
+```
+prototype/
+├── config/
+│   ├── focus_config.yaml              # 수정 (LLM 설정 추가)
+│   └── prompts/                       # 신규 폴더
+│       ├── system_context.txt         # Part 1
+│       ├── few_shot_examples.json     # Part 2
+│       └── task_template.txt          # Part 3

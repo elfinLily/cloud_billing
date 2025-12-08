@@ -1,0 +1,10 @@
+{
+  "gcp": {
+    "total": 2839675,
+    "over_provisioned": 165
+  },
+  "aws": {
+    "total": 1853715,
+    "over_provisioned": 3170
+  }
+}

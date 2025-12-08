@@ -73,3 +73,26 @@ logging:
   level: "INFO"
   file: "logs/focus_analysis.log"
   format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+llm_comparison:
+  prompts:
+    system_context: "config/prompts/system_context.txt"
+    few_shot_examples: "config/prompts/few_shot_examples.json"
+    task_template: "config/prompts/task_template.txt"
+
+  gemini:
+    model: "gemini-flash-latest"
+    max_tokens: 16384
+    temperature: 0.1
+  
+  claude:
+    model: "claude-sonnet-4-20250514"
+    max_tokens: 8192
+    temperature: 0.1
+  
+  sampling:
+    few_shot_positive: 10      # 패턴당 Positive 예시
+    few_shot_negative: 5       # 패턴당 Negative 예시
+    test_samples: 30           # 테스트 샘플 수
+  
+  output_dir: "results/llm_comparison"
