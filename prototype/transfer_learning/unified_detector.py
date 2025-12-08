@@ -173,7 +173,7 @@ class UnifiedOverProvisioningDetector(PipelineBase):
         # ============================================================
         data_config = self.config['data']
         self.input_path = Path(data_config['resource_grouped_output'])
-        self.output_path = Path('results/transfer_learning/unified_overprovisioned.csv')
+        self.output_path = Path(data_config.get('over_provisioned_output', 'results/over_provisioned.csv'))
         
         # ML 모델 경로
         self.model_dir = Path('results/transfer_learning/models/classifier')

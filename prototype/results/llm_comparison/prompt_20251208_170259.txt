@@ -1,0 +1,836 @@
+당신은 클라우드 FinOps 전문가입니다.
+기업의 클라우드 비용 최적화를 위해 리소스 낭비 패턴을 분석합니다.
+
+## 낭비 패턴 정의
+
+### 패턴 1: 과다 프로비저닝 (Over-Provisioning)
+- 정의: 할당된 리소스 대비 실제 사용률이 낮은 상태
+- 탐지 기준:
+  - CPU 사용률 < 30% (연속 24시간 이상)
+  - Memory 사용률 < 30% (연속 24시간 이상)
+- 대상: Compute 서비스 (VM, Container, Serverless)
+- 조치: 인스턴스 다운사이징, 적정 스펙 재산정
+
+### 패턴 2: 미사용 리소스 (Unused Resources)
+- 정의: 생성 후 사용되지 않거나 방치된 리소스
+- 탐지 기준:
+  - 조건 A: CommitmentDiscountStatus = 'Unused' (예약 인스턴스 미사용)
+  - 조건 B: 연속 72시간 이상 Zero Usage (EffectiveCost=0, ConsumedQuantity=0)
+- 조치: 리소스 삭제, 예약 인스턴스 재할당
+
+## 데이터 컬럼 설명
+- ResourceId: 리소스 고유 식별자
+- ProviderName: 클라우드 제공자 (GCP/AWS)
+- ServiceName: 서비스명
+- ResourceType: 리소스 유형
+- TotalHourlyCost: 시간당 비용 (USD)
+- AvgCPUUsage: 평균 CPU 사용률 (0~1, GCP만 해당)
+- AvgMemoryUsage: 평균 Memory 사용률 (0~1, GCP만 해당)
+- PredictedCPUClass: 예측된 CPU 등급 (Low/Medium/High, AWS만 해당)
+- PredictedMemoryClass: 예측된 Memory 등급 (Low/Medium/High, AWS만 해당)
+- ConsecutiveHours: 패턴 지속 시간
+- ConsecutiveZeroHours: Zero Usage 지속 시간
+- CommitmentDiscountStatus: 예약 할인 상태
+
+## 비용 계산 기준
+- TotalHourlyCost: 시간당 비용 (USD)
+- 월간 비용 계산: TotalHourlyCost × 24시간 × 30일 = TotalHourlyCost × 720
+- 예상 월간 절감액: (낭비 비율) × TotalHourlyCost × 720
+- 모든 절감액은 반드시 **월간(Monthly)** 기준 USD로 출력
+
+## 학습 예시
+
+### [과다 프로비저닝 - 탐지 대상 예시]
+다음은 과다 프로비저닝으로 판단되어야 하는 리소스입니다:
+
+**예시 1:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 2:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 3:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 4:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 5:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 6:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 7:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 8:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 9:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 10:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+### [과다 프로비저닝 - 정상 예시]
+다음은 정상으로 판단되어야 하는 리소스입니다:
+
+**예시 1:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 2:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 3:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 4:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 5:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+### [미사용 리소스 - 탐지 대상 예시]
+다음은 미사용으로 판단되어야 하는 리소스입니다:
+
+**예시 1:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 2:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 3:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 4:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 5:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 6:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 7:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 8:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 9:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 10:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+### [미사용 리소스 - 정상 예시]
+다음은 정상으로 판단되어야 하는 리소스입니다:
+
+**예시 1:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 2:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 3:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 4:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+**예시 5:**
+데이터:
+{}
+→ 판단: 
+→ 이유: 
+
+
+## 분석 요청
+
+아래는 신규 클라우드 리소스 데이터입니다.
+위에서 학습한 패턴 기준으로 분석하여 다음을 수행하세요:
+
+1. **패턴 탐지**: 각 리소스가 낭비 패턴에 해당하는지 판단
+2. **판단 근거**: 왜 그렇게 판단했는지 설명
+3. **최적화 제안**: 구체적인 조치 방안 제시
+4. **예상 절감액**: 월간 예상 절감 금액 (USD)
+   - 계산식: TotalHourlyCost × 720 × 낭비비율
+   - 단위: 반드시 월간(Monthly) USD
+   - 연간 아님! 월간으로 계산할 것
+5. **우선순위**: High/Medium/Low 분류
+
+### 신규 데이터
+[
+  {
+    "ResourceId": "arn:ats:el2:us-east-1:740815793202:instanle/i-083lla6809lf8l81e",
+    "ProviderName": "AWS",
+    "ServiceName": "AmazonCloudWatch",
+    "ResourceType": null,
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 0.0033,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-135h",
+    "ConsecutiveZeroHours": 135.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "arn:ats:elr:us-test-2:740815793202:repositorl/qual-io/lamilo/lsi",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon EC2 Container Registry (ECR)",
+    "ResourceType": null,
+    "DetectionMethod": "ML_Consecutive",
+    "CPUStatus": "Normal",
+    "MemoryStatus": "OverProvisioned",
+    "CPUValue": "Low (ML)",
+    "MemoryValue": "Low (ML)",
+    "TotalHourlyCost": 0.0,
+    "WasteRatio": 0.5,
+    "PotentialSavings": 0.0,
+    "UnusedReason": null,
+    "ConsecutiveZeroHours": null,
+    "WastedCost": null,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "arn:ats:elr:us-test-2:740815793202:repositorl/lirlmeli",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon EC2 Container Registry (ECR)",
+    "ResourceType": null,
+    "DetectionMethod": "ML_Consecutive",
+    "CPUStatus": "Normal",
+    "MemoryStatus": "OverProvisioned",
+    "CPUValue": "Low (ML)",
+    "MemoryValue": "Low (ML)",
+    "TotalHourlyCost": 0.0003,
+    "WasteRatio": 0.5,
+    "PotentialSavings": 0.0002,
+    "UnusedReason": null,
+    "ConsecutiveZeroHours": null,
+    "WastedCost": null,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "arn:ats:llnacolf:us-east-1:381491982122:tafme/eopal-molf",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon DynamoDB",
+    "ResourceType": null,
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 0.0,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-281h",
+    "ConsecutiveZeroHours": 281.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "i-06l9b65le0a8lf980",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon Elastic Compute Cloud",
+    "ResourceType": null,
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 0.0,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-838h",
+    "ConsecutiveZeroHours": 838.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "vom-049el8692fbl51bla",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon Elastic Compute Cloud",
+    "ResourceType": "volume",
+    "DetectionMethod": "ML_Consecutive",
+    "CPUStatus": "Normal",
+    "MemoryStatus": "OverProvisioned",
+    "CPUValue": "Low (ML)",
+    "MemoryValue": "Low (ML)",
+    "TotalHourlyCost": 0.0013,
+    "WasteRatio": 0.5,
+    "PotentialSavings": 0.0007,
+    "UnusedReason": null,
+    "ConsecutiveZeroHours": null,
+    "WastedCost": null,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "vom-0lbee4b5833074f8e",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon Elastic Compute Cloud",
+    "ResourceType": "volume",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 0.0011,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-131h",
+    "ConsecutiveZeroHours": 131.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "arn:ats:route53:::eosteltone/Z03271243UM7QL0MSQ58X",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon Route 53",
+    "ResourceType": null,
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 0.0,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-402h",
+    "ConsecutiveZeroHours": 402.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "arn:ats:el2:us-east-2:941737603089:nettorf-interbale/eni-08lbbl1elfa7l20l1",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon Virtual Private Cloud",
+    "ResourceType": null,
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 0.005,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-143h",
+    "ConsecutiveZeroHours": 143.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "arn:ats:el2:us-east-1:932483864676:natgatetal/nat-0ll68elle146afa16",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon Elastic Compute Cloud",
+    "ResourceType": null,
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 0.0,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-716h",
+    "ConsecutiveZeroHours": 716.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "vom-0b0e568l8541fle9l",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon Elastic Compute Cloud",
+    "ResourceType": "volume",
+    "DetectionMethod": "ML_Consecutive",
+    "CPUStatus": "Normal",
+    "MemoryStatus": "OverProvisioned",
+    "CPUValue": "Low (ML)",
+    "MemoryValue": "Low (ML)",
+    "TotalHourlyCost": 0.0002,
+    "WasteRatio": 0.5,
+    "PotentialSavings": 0.0001,
+    "UnusedReason": null,
+    "ConsecutiveZeroHours": null,
+    "WastedCost": null,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "vom-0609b366074027l82",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon Elastic Compute Cloud",
+    "ResourceType": "volume",
+    "DetectionMethod": "ML_Consecutive",
+    "CPUStatus": "Normal",
+    "MemoryStatus": "OverProvisioned",
+    "CPUValue": "Low (ML)",
+    "MemoryValue": "Low (ML)",
+    "TotalHourlyCost": 0.0022,
+    "WasteRatio": 0.5,
+    "PotentialSavings": 0.0011,
+    "UnusedReason": null,
+    "ConsecutiveZeroHours": null,
+    "WastedCost": null,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "arn:ats:macfla:us-east-2:166023621956:bunltion:ilp-slic-slnl",
+    "ProviderName": "AWS",
+    "ServiceName": "AWS Lambda",
+    "ResourceType": null,
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 0.0001,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-242h",
+    "ConsecutiveZeroHours": 242.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "vom-01l5l0638885797e9",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon Elastic Compute Cloud",
+    "ResourceType": "volume",
+    "DetectionMethod": "ML_Consecutive",
+    "CPUStatus": "Normal",
+    "MemoryStatus": "OverProvisioned",
+    "CPUValue": "Low (ML)",
+    "MemoryValue": "Low (ML)",
+    "TotalHourlyCost": 0.0033,
+    "WasteRatio": 0.5,
+    "PotentialSavings": 0.0017,
+    "UnusedReason": null,
+    "ConsecutiveZeroHours": null,
+    "WastedCost": null,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "arn:ats:el2:us-test-2:218960498584:nettorf-interbale/eni-ae93719a",
+    "ProviderName": "AWS",
+    "ServiceName": "Amazon Virtual Private Cloud",
+    "ResourceType": null,
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 0.005,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-158h",
+    "ConsecutiveZeroHours": 158.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "resource_823",
+    "ProviderName": "GCP",
+    "ServiceName": "Cloud Dataflow",
+    "ResourceType": "Analytics",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 6.5729,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-17249h",
+    "ConsecutiveZeroHours": 17249.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_192",
+    "ProviderName": "GCP",
+    "ServiceName": "Artifact Registry",
+    "ResourceType": "Container Registry",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 4.2079,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-16559h",
+    "ConsecutiveZeroHours": 16559.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_703",
+    "ProviderName": "GCP",
+    "ServiceName": "App Engine",
+    "ResourceType": "Compute",
+    "DetectionMethod": "Direct_Consecutive",
+    "CPUStatus": "OverProvisioned",
+    "MemoryStatus": "OverProvisioned",
+    "CPUValue": "53.3%",
+    "MemoryValue": "54.7%",
+    "TotalHourlyCost": 6.9,
+    "WasteRatio": 0.7,
+    "PotentialSavings": 4.83,
+    "UnusedReason": null,
+    "ConsecutiveZeroHours": null,
+    "WastedCost": null,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "resource_222",
+    "ProviderName": "GCP",
+    "ServiceName": "Cloud Run",
+    "ResourceType": "Compute",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 18.625,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-17110h",
+    "ConsecutiveZeroHours": 17110.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_714",
+    "ProviderName": "GCP",
+    "ServiceName": "Cloud SQL",
+    "ResourceType": "Database",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 7.3929,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-17303h",
+    "ConsecutiveZeroHours": 17303.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_105",
+    "ProviderName": "GCP",
+    "ServiceName": "Cloud CDN",
+    "ResourceType": "Networking",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 233.7778,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-17384h",
+    "ConsecutiveZeroHours": 17384.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_748",
+    "ProviderName": "GCP",
+    "ServiceName": "Cloud Dataproc",
+    "ResourceType": "Analytics",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 3.4579,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-17384h",
+    "ConsecutiveZeroHours": 17384.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_448",
+    "ProviderName": "GCP",
+    "ServiceName": "App Engine",
+    "ResourceType": "Compute",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 9.4762,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-17221h",
+    "ConsecutiveZeroHours": 17221.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_8",
+    "ProviderName": "GCP",
+    "ServiceName": "Cloud Monitoring",
+    "ResourceType": "Monitoring",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 2.4452,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-17404h",
+    "ConsecutiveZeroHours": 17404.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_491",
+    "ProviderName": "GCP",
+    "ServiceName": "Cloud Pub/Sub",
+    "ResourceType": "Analytics",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 49.8113,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-17224h",
+    "ConsecutiveZeroHours": 17224.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_277",
+    "ProviderName": "GCP",
+    "ServiceName": "Cloud Logging",
+    "ResourceType": "Monitoring",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 18.2174,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-17475h",
+    "ConsecutiveZeroHours": 17475.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_24",
+    "ProviderName": "GCP",
+    "ServiceName": "Cloud Storage",
+    "ResourceType": "Storage",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 0.7539,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-17460h",
+    "ConsecutiveZeroHours": 17460.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_872",
+    "ProviderName": "GCP",
+    "ServiceName": "App Engine",
+    "ResourceType": "Compute",
+    "DetectionMethod": "Direct_Consecutive",
+    "CPUStatus": "OverProvisioned",
+    "MemoryStatus": "OverProvisioned",
+    "CPUValue": "49.4%",
+    "MemoryValue": "53.9%",
+    "TotalHourlyCost": 8.6721,
+    "WasteRatio": 0.7,
+    "PotentialSavings": 6.0705,
+    "UnusedReason": null,
+    "ConsecutiveZeroHours": null,
+    "WastedCost": null,
+    "CommitmentDiscountStatus": null
+  },
+  {
+    "ResourceId": "resource_775",
+    "ProviderName": "GCP",
+    "ServiceName": "Cloud SQL",
+    "ResourceType": "Database",
+    "DetectionMethod": "Consecutive_Zero",
+    "CPUStatus": null,
+    "MemoryStatus": null,
+    "CPUValue": null,
+    "MemoryValue": null,
+    "TotalHourlyCost": 9.6016,
+    "WasteRatio": null,
+    "PotentialSavings": null,
+    "UnusedReason": "Zero-Usage-17411h",
+    "ConsecutiveZeroHours": 17411.0,
+    "WastedCost": 0.0,
+    "CommitmentDiscountStatus": "Used"
+  },
+  {
+    "ResourceId": "resource_819",
+    "ProviderName": "GCP",
+    "ServiceName": "App Engine",
+    "ResourceType": "Compute",
+    "DetectionMethod": "Direct_Consecutive",
+    "CPUStatus": "OverProvisioned",
+    "MemoryStatus": "OverProvisioned",
+    "CPUValue": "47.2%",
+    "MemoryValue": "52.9%",
+    "TotalHourlyCost": 1.8266,
+    "WasteRatio": 0.7,
+    "PotentialSavings": 1.2786,
+    "UnusedReason": null,
+    "ConsecutiveZeroHours": null,
+    "WastedCost": null,
+    "CommitmentDiscountStatus": null
+  }
+]
+
+### 출력 형식
+반드시 아래 JSON 형식으로만 응답하세요. 다른 텍스트 없이 JSON만 출력하세요:
+
+{
+  "analysis_summary": {
+    "total_analyzed": 0,
+    "over_provisioned_count": 0,
+    "unused_count": 0,
+    "normal_count": 0,
+    "estimated_monthly_savings_usd": 0.0
+  },
+  "resource_analysis": [
+    {
+      "resource_id": "string",
+      "provider": "GCP | AWS",
+      "pattern_detected": "over_provisioned | unused | normal",
+      "confidence": "High | Medium | Low",
+      "reasoning": "string",
+      "recommended_action": "string",
+      "estimated_monthly_savings_usd": 0.0,
+      "priority": "High | Medium | Low",
+      "risk_level": "Low | Medium | High"
+    }
+  ],
+  "top_recommendations": [
+    "우선 조치 사항 1",
+    "우선 조치 사항 2",
+    "우선 조치 사항 3"
+  ]
+}
+```
+
+---
+
+## 📁 최종 구조
+```
+prototype/
+├── config/
+│   ├── focus_config.yaml              # 수정 (LLM 설정 추가)
+│   └── prompts/                       # 신규 폴더
+│       ├── system_context.txt         # Part 1
+│       ├── few_shot_examples.json     # Part 2
+│       └── task_template.txt          # Part 3
