@@ -1,0 +1,357 @@
+{
+  "response_text": "```json\n{\n  \"analysis_summary\": {\n    \"total_analyzed\": 30,\n    \"over_provisioned_count\": 9,\n    \"unused_count\": 21,\n    \"normal_count\": 0,\n    \"estimated_monthly_savings_usd\": 271207.69\n  },\n  \"resource_analysis\": [\n    {\n      \"resource_id\": \"arn:ats:el2:us-east-1:740815793202:instanle/i-083lla6809lf8l81e\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"리소스가 135시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"리소스가 더 이상 필요하지 않다면 즉시 삭제합니다. (Compute/Monitoring 관련 리소스 추정)\",\n      \"estimated_monthly_savings_usd\": 2.38,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"arn:ats:elr:us-test-2:740815793202:repositorl/qual-io/lamilo/lsi\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"over_provisioned\",\n      \"confidence\": \"Medium\",\n      \"reasoning\": \"ML 분석 결과 CPU 및 Memory 사용률이 모두 Low로 예측되어 과다 프로비저닝 상태로 판단되었으나, 시간당 비용이 0.0 USD이므로 현재 절감 효과는 없습니다.\",\n      \"recommended_action\": \"비용이 발생하지 않으므로 조치 우선순위는 낮습니다. 향후 비용 발생 시 다운사이징을 고려합니다.\",\n      \"estimated_monthly_savings_usd\": 0.00,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Medium\"\n    },\n    {\n      \"resource_id\": \"arn:ats:elr:us-test-2:740815793202:repositorl/lirlmeli\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"over_provisioned\",\n      \"confidence\": \"Medium\",\n      \"reasoning\": \"ML 분석 결과 CPU 및 Memory 사용률이 모두 Low로 예측되어 과다 프로비저닝 상태로 판단되었습니다. (WasteRatio 0.5 적용)\",\n      \"recommended_action\": \"ECR 리소스의 경우, 사용 패턴에 맞춰 스토리지 클래스를 최적화하거나 불필요한 이미지를 정리하여 다운사이징을 고려합니다.\",\n      \"estimated_monthly_savings_usd\": 0.11,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Medium\"\n    },\n    {\n      \"resource_id\": \"arn:ats:llnacolf:us-east-1:381491982122:tafme/eopal-molf\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"DynamoDB 리소스가 281시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과). 하지만 시간당 비용이 0.0 USD이므로 현재 절감 효과는 없습니다.\",\n      \"recommended_action\": \"비용이 발생하지 않으므로 조치 우선순위는 낮습니다. 향후 비용 발생을 막기 위해 삭제를 고려합니다.\",\n      \"estimated_monthly_savings_usd\": 0.00,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"i-06l9b65le0a8lf980\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"EC2 인스턴스가 838시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과). 하지만 시간당 비용이 0.0 USD이므로 현재 절감 효과는 없습니다.\",\n      \"recommended_action\": \"비용이 발생하지 않으므로 조치 우선순위는 낮습니다. 향후 비용 발생을 막기 위해 삭제를 고려합니다.\",\n      \"estimated_monthly_savings_usd\": 0.00,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"vom-049el8692fbl51bla\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"over_provisioned\",\n      \"confidence\": \"Medium\",\n      \"reasoning\": \"EBS Volume 리소스에 대해 ML 분석 결과 Low 사용률이 예측되어 과다 프로비저닝 상태로 판단되었습니다. (WasteRatio 0.5 적용)\",\n      \"recommended_action\": \"볼륨 유형을 저렴한 스토리지 클래스(예: gp2/gp3 다운그레이드)로 변경하거나, 볼륨 크기를 다운사이징합니다.\",\n      \"estimated_monthly_savings_usd\": 0.47,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Medium\"\n    },\n    {\n      \"resource_id\": \"vom-0lbee4b5833074f8e\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"EBS Volume 리소스가 131시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"볼륨이 연결되지 않은 상태라면 즉시 삭제하거나 스냅샷으로 백업 후 삭제합니다.\",\n      \"estimated_monthly_savings_usd\": 0.79,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"arn:ats:route53:::eosteltone/Z03271243UM7QL0MSQ58X\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Route 53 리소스가 402시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과). 하지만 시간당 비용이 0.0 USD이므로 현재 절감 효과는 없습니다.\",\n      \"recommended_action\": \"불필요한 호스팅 영역인지 확인하고 삭제를 고려합니다.\",\n      \"estimated_monthly_savings_usd\": 0.00,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"arn:ats:el2:us-east-2:941737603089:nettorf-interbale/eni-08lbbl1elfa7l20l1\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"VPC Network Interface (ENI) 리소스가 143시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"연결되지 않은 ENI일 가능성이 높습니다. 연결된 인스턴스가 없다면 즉시 삭제합니다.\",\n      \"estimated_monthly_savings_usd\": 3.60,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"arn:ats:el2:us-east-1:932483864676:natgatetal/nat-0ll68elle146afa16\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"NAT Gateway 리소스가 716시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과). 하지만 시간당 비용이 0.0 USD이므로 현재 절감 효과는 없습니다.\",\n      \"recommended_action\": \"비용이 발생하지 않으므로 조치 우선순위는 낮습니다. 향후 비용 발생을 막기 위해 삭제를 고려합니다.\",\n      \"estimated_monthly_savings_usd\": 0.00,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"vom-0b0e568l8541fle9l\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"over_provisioned\",\n      \"confidence\": \"Medium\",\n      \"reasoning\": \"EBS Volume 리소스에 대해 ML 분석 결과 Low 사용률이 예측되어 과다 프로비저닝 상태로 판단되었습니다. (WasteRatio 0.5 적용)\",\n      \"recommended_action\": \"볼륨 유형을 저렴한 스토리지 클래스로 변경하거나, 볼륨 크기를 다운사이징합니다.\",\n      \"estimated_monthly_savings_usd\": 0.07,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Medium\"\n    },\n    {\n      \"resource_id\": \"vom-0609b366074027l82\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"over_provisioned\",\n      \"confidence\": \"Medium\",\n      \"reasoning\": \"EBS Volume 리소스에 대해 ML 분석 결과 Low 사용률이 예측되어 과다 프로비저닝 상태로 판단되었습니다. (WasteRatio 0.5 적용)\",\n      \"recommended_action\": \"볼륨 유형을 저렴한 스토리지 클래스로 변경하거나, 볼륨 크기를 다운사이징합니다.\",\n      \"estimated_monthly_savings_usd\": 0.79,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Medium\"\n    },\n    {\n      \"resource_id\": \"arn:ats:macfla:us-east-2:166023621956:bunltion:ilp-slic-slnl\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"AWS Lambda 함수 리소스가 242시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"더 이상 호출되지 않는 Lambda 함수라면 삭제하여 미미한 잔여 비용을 제거합니다.\",\n      \"estimated_monthly_savings_usd\": 0.07,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"vom-01l5l0638885797e9\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"over_provisioned\",\n      \"confidence\": \"Medium\",\n      \"reasoning\": \"EBS Volume 리소스에 대해 ML 분석 결과 Low 사용률이 예측되어 과다 프로비저닝 상태로 판단되었습니다. (WasteRatio 0.5 적용)\",\n      \"recommended_action\": \"볼륨 유형을 저렴한 스토리지 클래스로 변경하거나, 볼륨 크기를 다운사이징합니다.\",\n      \"estimated_monthly_savings_usd\": 1.19,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Medium\"\n    },\n    {\n      \"resource_id\": \"arn:ats:el2:us-test-2:218960498584:nettorf-interbale/eni-ae93719a\",\n      \"provider\": \"AWS\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"VPC Network Interface (ENI) 리소스가 158시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"연결되지 않은 ENI일 가능성이 높습니다. 연결된 인스턴스가 없다면 즉시 삭제합니다.\",\n      \"estimated_monthly_savings_usd\": 3.60,\n      \"priority\": \"Low\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_823\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Cloud Dataflow 리소스가 17249시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"장기간 미사용된 Dataflow 파이프라인 또는 관련 리소스입니다. 즉시 삭제하여 비용을 절감합니다.\",\n      \"estimated_monthly_savings_usd\": 4732.49,\n      \"priority\": \"High\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_192\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Artifact Registry 리소스가 16559시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"미사용 레지스트리입니다. 삭제하여 비용을 절감합니다.\",\n      \"estimated_monthly_savings_usd\": 3029.69,\n      \"priority\": \"High\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_703\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"over_provisioned\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"App Engine Compute 리소스가 과다 프로비저닝 상태로 탐지되었으며, WasteRatio가 0.7로 높습니다. (CPU 53.3%, Memory 54.7%이나, 탐지 시스템이 낭비로 판단)\",\n      \"recommended_action\": \"인스턴스 유형을 다운사이징하거나, 오토스케일링 정책을 조정하여 적정 스펙을 재산정합니다.\",\n      \"estimated_monthly_savings_usd\": 3477.60,\n      \"priority\": \"High\",\n      \"risk_level\": \"Medium\"\n    },\n    {\n      \"resource_id\": \"resource_222\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Cloud Run 리소스가 17110시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"미사용 Cloud Run 서비스입니다. 즉시 삭제하여 비용을 절감합니다.\",\n      \"estimated_monthly_savings_usd\": 13410.00,\n      \"priority\": \"High\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_714\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Cloud SQL 리소스가 17303시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"미사용 데이터베이스 인스턴스입니다. 데이터를 백업한 후 인스턴스를 삭제합니다.\",\n      \"estimated_monthly_savings_usd\": 5322.89,\n      \"priority\": \"High\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_105\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Cloud CDN 리소스가 17384시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과). 시간당 비용이 매우 높아 최우선 조치가 필요합니다.\",\n      \"recommended_action\": \"미사용 CDN 서비스입니다. 즉시 삭제하여 가장 큰 비용 절감 효과를 달성합니다.\",\n      \"estimated_monthly_savings_usd\": 168319.99,\n      \"priority\": \"High\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_748\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Cloud Dataproc 리소스가 17384시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"미사용 Dataproc 클러스터 또는 관련 리소스입니다. 즉시 삭제하여 비용을 절감합니다.\",\n      \"estimated_monthly_savings_usd\": 2490.09,\n      \"priority\": \"Medium\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_448\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"App Engine Compute 리소스가 17221시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"미사용 App Engine 서비스입니다. 즉시 삭제하여 비용을 절감합니다.\",\n      \"estimated_monthly_savings_usd\": 6822.86,\n      \"priority\": \"High\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_8\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Cloud Monitoring 리소스가 17404시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"미사용 모니터링 설정 또는 대시보드입니다. 삭제하여 비용을 절감합니다.\",\n      \"estimated_monthly_savings_usd\": 1760.54,\n      \"priority\": \"Medium\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_491\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Cloud Pub/Sub 리소스가 17224시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"미사용 Pub/Sub 토픽 또는 구독입니다. 즉시 삭제하여 비용을 절감합니다.\",\n      \"estimated_monthly_savings_usd\": 35864.14,\n      \"priority\": \"High\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_277\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Cloud Logging 리소스가 17475시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"미사용 로깅 설정 또는 싱크입니다. 즉시 삭제하여 비용을 절감합니다.\",\n      \"estimated_monthly_savings_usd\": 13116.53,\n      \"priority\": \"High\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_24\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Cloud Storage 리소스가 17460시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"미사용 스토리지 버킷입니다. 데이터를 확인하고 삭제하거나 아카이브합니다.\",\n      \"estimated_monthly_savings_usd\": 542.81,\n      \"priority\": \"Medium\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_872\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"over_provisioned\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"App Engine Compute 리소스가 과다 프로비저닝 상태로 탐지되었으며, WasteRatio가 0.7로 높습니다. (CPU 49.4%, Memory 53.9%이나, 탐지 시스템이 낭비로 판단)\",\n      \"recommended_action\": \"인스턴스 유형을 다운사이징하거나, 오토스케일링 정책을 조정하여 적정 스펙을 재산정합니다.\",\n      \"estimated_monthly_savings_usd\": 4367.63,\n      \"priority\": \"High\",\n      \"risk_level\": \"Medium\"\n    },\n    {\n      \"resource_id\": \"resource_775\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"unused\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"Cloud SQL 리소스가 17411시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)\",\n      \"recommended_action\": \"미사용 데이터베이스 인스턴스입니다. 데이터를 백업한 후 인스턴스를 삭제합니다.\",\n      \"estimated_monthly_savings_usd\": 6913.15,\n      \"priority\": \"High\",\n      \"risk_level\": \"Low\"\n    },\n    {\n      \"resource_id\": \"resource_819\",\n      \"provider\": \"GCP\",\n      \"pattern_detected\": \"over_provisioned\",\n      \"confidence\": \"High\",\n      \"reasoning\": \"App Engine Compute 리소스가 과다 프로비저닝 상태로 탐지되었으며, WasteRatio가 0.7로 높습니다. (CPU 47.2%, Memory 52.9%이나, 탐지 시스템이 낭비로 판단)\",\n      \"recommended_action\": \"인스턴스 유형을 다운사이징하거나, 오토스케일링 정책을 조정하여 적정 스펙을 재산정합니다.\",\n      \"estimated_monthly_savings_usd\": 919.96,\n      \"priority\": \"Medium\",\n      \"risk_level\": \"Medium\"\n    }\n  ],\n  \"top_recommendations\": [\n    \"GCP Cloud CDN (resource_105): 17만 달러 이상의 월간 비용이 발생하는 미사용 리소스입니다. 즉시 삭제하여 최대 절감 효과를 확보해야 합니다.\",\n    \"GCP Cloud Pub/Sub (resource_491): 3만 5천 달러 이상의 월간 비용이 발생하는 미사용 리소스입니다. 즉시 삭제 조치를 진행해야 합니다.\",\n    \"GCP Cloud Run (resource_222) 및 Cloud Logging (resource_277): 각각 1만 3천 달러 이상의 월간 비용이 발생하는 미사용 리소스입니다. 즉시 삭제하여 비용을 최적화합니다.\"\n  ]\n}\n```",
+  "parsed": {
+    "analysis_summary": {
+      "total_analyzed": 30,
+      "over_provisioned_count": 9,
+      "unused_count": 21,
+      "normal_count": 0,
+      "estimated_monthly_savings_usd": 271207.69
+    },
+    "resource_analysis": [
+      {
+        "resource_id": "arn:ats:el2:us-east-1:740815793202:instanle/i-083lla6809lf8l81e",
+        "provider": "AWS",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "리소스가 135시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "리소스가 더 이상 필요하지 않다면 즉시 삭제합니다. (Compute/Monitoring 관련 리소스 추정)",
+        "estimated_monthly_savings_usd": 2.38,
+        "priority": "Low",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "arn:ats:elr:us-test-2:740815793202:repositorl/qual-io/lamilo/lsi",
+        "provider": "AWS",
+        "pattern_detected": "over_provisioned",
+        "confidence": "Medium",
+        "reasoning": "ML 분석 결과 CPU 및 Memory 사용률이 모두 Low로 예측되어 과다 프로비저닝 상태로 판단되었으나, 시간당 비용이 0.0 USD이므로 현재 절감 효과는 없습니다.",
+        "recommended_action": "비용이 발생하지 않으므로 조치 우선순위는 낮습니다. 향후 비용 발생 시 다운사이징을 고려합니다.",
+        "estimated_monthly_savings_usd": 0.0,
+        "priority": "Low",
+        "risk_level": "Medium"
+      },
+      {
+        "resource_id": "arn:ats:elr:us-test-2:740815793202:repositorl/lirlmeli",
+        "provider": "AWS",
+        "pattern_detected": "over_provisioned",
+        "confidence": "Medium",
+        "reasoning": "ML 분석 결과 CPU 및 Memory 사용률이 모두 Low로 예측되어 과다 프로비저닝 상태로 판단되었습니다. (WasteRatio 0.5 적용)",
+        "recommended_action": "ECR 리소스의 경우, 사용 패턴에 맞춰 스토리지 클래스를 최적화하거나 불필요한 이미지를 정리하여 다운사이징을 고려합니다.",
+        "estimated_monthly_savings_usd": 0.11,
+        "priority": "Low",
+        "risk_level": "Medium"
+      },
+      {
+        "resource_id": "arn:ats:llnacolf:us-east-1:381491982122:tafme/eopal-molf",
+        "provider": "AWS",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "DynamoDB 리소스가 281시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과). 하지만 시간당 비용이 0.0 USD이므로 현재 절감 효과는 없습니다.",
+        "recommended_action": "비용이 발생하지 않으므로 조치 우선순위는 낮습니다. 향후 비용 발생을 막기 위해 삭제를 고려합니다.",
+        "estimated_monthly_savings_usd": 0.0,
+        "priority": "Low",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "i-06l9b65le0a8lf980",
+        "provider": "AWS",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "EC2 인스턴스가 838시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과). 하지만 시간당 비용이 0.0 USD이므로 현재 절감 효과는 없습니다.",
+        "recommended_action": "비용이 발생하지 않으므로 조치 우선순위는 낮습니다. 향후 비용 발생을 막기 위해 삭제를 고려합니다.",
+        "estimated_monthly_savings_usd": 0.0,
+        "priority": "Low",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "vom-049el8692fbl51bla",
+        "provider": "AWS",
+        "pattern_detected": "over_provisioned",
+        "confidence": "Medium",
+        "reasoning": "EBS Volume 리소스에 대해 ML 분석 결과 Low 사용률이 예측되어 과다 프로비저닝 상태로 판단되었습니다. (WasteRatio 0.5 적용)",
+        "recommended_action": "볼륨 유형을 저렴한 스토리지 클래스(예: gp2/gp3 다운그레이드)로 변경하거나, 볼륨 크기를 다운사이징합니다.",
+        "estimated_monthly_savings_usd": 0.47,
+        "priority": "Low",
+        "risk_level": "Medium"
+      },
+      {
+        "resource_id": "vom-0lbee4b5833074f8e",
+        "provider": "AWS",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "EBS Volume 리소스가 131시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "볼륨이 연결되지 않은 상태라면 즉시 삭제하거나 스냅샷으로 백업 후 삭제합니다.",
+        "estimated_monthly_savings_usd": 0.79,
+        "priority": "Low",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "arn:ats:route53:::eosteltone/Z03271243UM7QL0MSQ58X",
+        "provider": "AWS",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Route 53 리소스가 402시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과). 하지만 시간당 비용이 0.0 USD이므로 현재 절감 효과는 없습니다.",
+        "recommended_action": "불필요한 호스팅 영역인지 확인하고 삭제를 고려합니다.",
+        "estimated_monthly_savings_usd": 0.0,
+        "priority": "Low",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "arn:ats:el2:us-east-2:941737603089:nettorf-interbale/eni-08lbbl1elfa7l20l1",
+        "provider": "AWS",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "VPC Network Interface (ENI) 리소스가 143시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "연결되지 않은 ENI일 가능성이 높습니다. 연결된 인스턴스가 없다면 즉시 삭제합니다.",
+        "estimated_monthly_savings_usd": 3.6,
+        "priority": "Low",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "arn:ats:el2:us-east-1:932483864676:natgatetal/nat-0ll68elle146afa16",
+        "provider": "AWS",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "NAT Gateway 리소스가 716시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과). 하지만 시간당 비용이 0.0 USD이므로 현재 절감 효과는 없습니다.",
+        "recommended_action": "비용이 발생하지 않으므로 조치 우선순위는 낮습니다. 향후 비용 발생을 막기 위해 삭제를 고려합니다.",
+        "estimated_monthly_savings_usd": 0.0,
+        "priority": "Low",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "vom-0b0e568l8541fle9l",
+        "provider": "AWS",
+        "pattern_detected": "over_provisioned",
+        "confidence": "Medium",
+        "reasoning": "EBS Volume 리소스에 대해 ML 분석 결과 Low 사용률이 예측되어 과다 프로비저닝 상태로 판단되었습니다. (WasteRatio 0.5 적용)",
+        "recommended_action": "볼륨 유형을 저렴한 스토리지 클래스로 변경하거나, 볼륨 크기를 다운사이징합니다.",
+        "estimated_monthly_savings_usd": 0.07,
+        "priority": "Low",
+        "risk_level": "Medium"
+      },
+      {
+        "resource_id": "vom-0609b366074027l82",
+        "provider": "AWS",
+        "pattern_detected": "over_provisioned",
+        "confidence": "Medium",
+        "reasoning": "EBS Volume 리소스에 대해 ML 분석 결과 Low 사용률이 예측되어 과다 프로비저닝 상태로 판단되었습니다. (WasteRatio 0.5 적용)",
+        "recommended_action": "볼륨 유형을 저렴한 스토리지 클래스로 변경하거나, 볼륨 크기를 다운사이징합니다.",
+        "estimated_monthly_savings_usd": 0.79,
+        "priority": "Low",
+        "risk_level": "Medium"
+      },
+      {
+        "resource_id": "arn:ats:macfla:us-east-2:166023621956:bunltion:ilp-slic-slnl",
+        "provider": "AWS",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "AWS Lambda 함수 리소스가 242시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "더 이상 호출되지 않는 Lambda 함수라면 삭제하여 미미한 잔여 비용을 제거합니다.",
+        "estimated_monthly_savings_usd": 0.07,
+        "priority": "Low",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "vom-01l5l0638885797e9",
+        "provider": "AWS",
+        "pattern_detected": "over_provisioned",
+        "confidence": "Medium",
+        "reasoning": "EBS Volume 리소스에 대해 ML 분석 결과 Low 사용률이 예측되어 과다 프로비저닝 상태로 판단되었습니다. (WasteRatio 0.5 적용)",
+        "recommended_action": "볼륨 유형을 저렴한 스토리지 클래스로 변경하거나, 볼륨 크기를 다운사이징합니다.",
+        "estimated_monthly_savings_usd": 1.19,
+        "priority": "Low",
+        "risk_level": "Medium"
+      },
+      {
+        "resource_id": "arn:ats:el2:us-test-2:218960498584:nettorf-interbale/eni-ae93719a",
+        "provider": "AWS",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "VPC Network Interface (ENI) 리소스가 158시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "연결되지 않은 ENI일 가능성이 높습니다. 연결된 인스턴스가 없다면 즉시 삭제합니다.",
+        "estimated_monthly_savings_usd": 3.6,
+        "priority": "Low",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_823",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Cloud Dataflow 리소스가 17249시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "장기간 미사용된 Dataflow 파이프라인 또는 관련 리소스입니다. 즉시 삭제하여 비용을 절감합니다.",
+        "estimated_monthly_savings_usd": 4732.49,
+        "priority": "High",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_192",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Artifact Registry 리소스가 16559시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "미사용 레지스트리입니다. 삭제하여 비용을 절감합니다.",
+        "estimated_monthly_savings_usd": 3029.69,
+        "priority": "High",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_703",
+        "provider": "GCP",
+        "pattern_detected": "over_provisioned",
+        "confidence": "High",
+        "reasoning": "App Engine Compute 리소스가 과다 프로비저닝 상태로 탐지되었으며, WasteRatio가 0.7로 높습니다. (CPU 53.3%, Memory 54.7%이나, 탐지 시스템이 낭비로 판단)",
+        "recommended_action": "인스턴스 유형을 다운사이징하거나, 오토스케일링 정책을 조정하여 적정 스펙을 재산정합니다.",
+        "estimated_monthly_savings_usd": 3477.6,
+        "priority": "High",
+        "risk_level": "Medium"
+      },
+      {
+        "resource_id": "resource_222",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Cloud Run 리소스가 17110시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "미사용 Cloud Run 서비스입니다. 즉시 삭제하여 비용을 절감합니다.",
+        "estimated_monthly_savings_usd": 13410.0,
+        "priority": "High",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_714",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Cloud SQL 리소스가 17303시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "미사용 데이터베이스 인스턴스입니다. 데이터를 백업한 후 인스턴스를 삭제합니다.",
+        "estimated_monthly_savings_usd": 5322.89,
+        "priority": "High",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_105",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Cloud CDN 리소스가 17384시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과). 시간당 비용이 매우 높아 최우선 조치가 필요합니다.",
+        "recommended_action": "미사용 CDN 서비스입니다. 즉시 삭제하여 가장 큰 비용 절감 효과를 달성합니다.",
+        "estimated_monthly_savings_usd": 168319.99,
+        "priority": "High",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_748",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Cloud Dataproc 리소스가 17384시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "미사용 Dataproc 클러스터 또는 관련 리소스입니다. 즉시 삭제하여 비용을 절감합니다.",
+        "estimated_monthly_savings_usd": 2490.09,
+        "priority": "Medium",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_448",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "App Engine Compute 리소스가 17221시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "미사용 App Engine 서비스입니다. 즉시 삭제하여 비용을 절감합니다.",
+        "estimated_monthly_savings_usd": 6822.86,
+        "priority": "High",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_8",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Cloud Monitoring 리소스가 17404시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "미사용 모니터링 설정 또는 대시보드입니다. 삭제하여 비용을 절감합니다.",
+        "estimated_monthly_savings_usd": 1760.54,
+        "priority": "Medium",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_491",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Cloud Pub/Sub 리소스가 17224시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "미사용 Pub/Sub 토픽 또는 구독입니다. 즉시 삭제하여 비용을 절감합니다.",
+        "estimated_monthly_savings_usd": 35864.14,
+        "priority": "High",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_277",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Cloud Logging 리소스가 17475시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "미사용 로깅 설정 또는 싱크입니다. 즉시 삭제하여 비용을 절감합니다.",
+        "estimated_monthly_savings_usd": 13116.53,
+        "priority": "High",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_24",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Cloud Storage 리소스가 17460시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "미사용 스토리지 버킷입니다. 데이터를 확인하고 삭제하거나 아카이브합니다.",
+        "estimated_monthly_savings_usd": 542.81,
+        "priority": "Medium",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_872",
+        "provider": "GCP",
+        "pattern_detected": "over_provisioned",
+        "confidence": "High",
+        "reasoning": "App Engine Compute 리소스가 과다 프로비저닝 상태로 탐지되었으며, WasteRatio가 0.7로 높습니다. (CPU 49.4%, Memory 53.9%이나, 탐지 시스템이 낭비로 판단)",
+        "recommended_action": "인스턴스 유형을 다운사이징하거나, 오토스케일링 정책을 조정하여 적정 스펙을 재산정합니다.",
+        "estimated_monthly_savings_usd": 4367.63,
+        "priority": "High",
+        "risk_level": "Medium"
+      },
+      {
+        "resource_id": "resource_775",
+        "provider": "GCP",
+        "pattern_detected": "unused",
+        "confidence": "High",
+        "reasoning": "Cloud SQL 리소스가 17411시간 연속으로 사용량이 0인 상태입니다. (탐지 기준 B 충족: 72시간 초과)",
+        "recommended_action": "미사용 데이터베이스 인스턴스입니다. 데이터를 백업한 후 인스턴스를 삭제합니다.",
+        "estimated_monthly_savings_usd": 6913.15,
+        "priority": "High",
+        "risk_level": "Low"
+      },
+      {
+        "resource_id": "resource_819",
+        "provider": "GCP",
+        "pattern_detected": "over_provisioned",
+        "confidence": "High",
+        "reasoning": "App Engine Compute 리소스가 과다 프로비저닝 상태로 탐지되었으며, WasteRatio가 0.7로 높습니다. (CPU 47.2%, Memory 52.9%이나, 탐지 시스템이 낭비로 판단)",
+        "recommended_action": "인스턴스 유형을 다운사이징하거나, 오토스케일링 정책을 조정하여 적정 스펙을 재산정합니다.",
+        "estimated_monthly_savings_usd": 919.96,
+        "priority": "Medium",
+        "risk_level": "Medium"
+      }
+    ],
+    "top_recommendations": [
+      "GCP Cloud CDN (resource_105): 17만 달러 이상의 월간 비용이 발생하는 미사용 리소스입니다. 즉시 삭제하여 최대 절감 효과를 확보해야 합니다.",
+      "GCP Cloud Pub/Sub (resource_491): 3만 5천 달러 이상의 월간 비용이 발생하는 미사용 리소스입니다. 즉시 삭제 조치를 진행해야 합니다.",
+      "GCP Cloud Run (resource_222) 및 Cloud Logging (resource_277): 각각 1만 3천 달러 이상의 월간 비용이 발생하는 미사용 리소스입니다. 즉시 삭제하여 비용을 최적화합니다."
+    ]
+  },
+  "metrics": {
+    "model": "gemini-flash-latest",
+    "response_time_sec": 43.82,
+    "input_tokens": 4861,
+    "output_tokens": 3453,
+    "total_tokens": 8314,
+    "cost_usd": 0.023341
+  }
+}

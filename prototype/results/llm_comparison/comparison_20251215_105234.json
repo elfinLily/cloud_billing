@@ -1,25 +1,25 @@
 {
-  "timestamp": "20251208_170259",
+  "timestamp": "20251215_105234",
   "metrics_comparison": {
     "response_time_sec": {
-      "gemini": 43.25,
-      "claude": 59.29
+      "gemini": 43.82,
+      "claude": 57.97
     },
     "input_tokens": {
       "gemini": 4861,
       "claude": 9055
     },
     "output_tokens": {
-      "gemini": 3284,
-      "claude": 5112
+      "gemini": 3453,
+      "claude": 4730
     },
     "total_tokens": {
-      "gemini": 8145,
-      "claude": 14167
+      "gemini": 8314,
+      "claude": 13785
     },
     "cost_usd": {
-      "gemini": 0.022496,
-      "claude": 0.103845
+      "gemini": 0.023341,
+      "claude": 0.098115
     }
   },
   "analysis_comparison": {
@@ -36,8 +36,8 @@
       "claude": 27
     },
     "estimated_monthly_savings_usd": {
-      "gemini": 265100.22,
-      "claude": 2736.72
+      "gemini": 271103.44,
+      "claude": 262337.93999999994
     }
   }
 }

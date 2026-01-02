@@ -318,8 +318,8 @@ class LLMComparisonRunner:
                     'claude': claude_parsed.get('analysis_summary', {}).get('unused_count', 0) if claude_parsed else 0
                 },
                 'estimated_monthly_savings_usd': {
-                    'gemini': gemini_parsed.get('analysis_summary', {}).get('estimated_monthly_savings_usd', 0) if gemini_parsed else 0,
-                    'claude': claude_parsed.get('analysis_summary', {}).get('estimated_monthly_savings_usd', 0) if claude_parsed else 0
+                    'gemini': sum(r.get('estimated_monthly_savings_usd', 0) for r in gemini_parsed.get('resource_analysis', [])) if gemini_parsed else 0,
+                    'claude': sum(r.get('estimated_monthly_savings_usd', 0) for r in claude_parsed.get('resource_analysis', [])) if claude_parsed else 0
                 }
             }
         }
@@ -349,6 +349,48 @@ class LLMComparisonRunner:
         print(f"   {'미사용 리소스':<25} {analysis['unused_count']['gemini']:>12} {analysis['unused_count']['claude']:>12}")
         print(f"   {'예상 절감액 ($/월)':<25} {analysis['estimated_monthly_savings_usd']['gemini']:>12,.2f} {analysis['estimated_monthly_savings_usd']['claude']:>12,.2f}")
         print(f"   {'─'*50}")
+
+        # ============================================================
+        # AWS/GCP 분리 분석 추가
+        # ============================================================
+        def analyze_by_provider(parsed, llm_name):
+            if not parsed:
+                return None
+            
+            resources = parsed.get('resource_analysis', [])
+            
+            result = {}
+            for provider in ['AWS', 'GCP']:
+                provider_res = [r for r in resources if r.get('provider') == provider]
+                result[provider] = {
+                    'total': len(provider_res),
+                    'over_provisioned': len([r for r in provider_res if r.get('pattern_detected') == 'over_provisioned']),
+                    'unused': len([r for r in provider_res if r.get('pattern_detected') == 'unused']),
+                    'savings': sum(r.get('estimated_monthly_savings_usd', 0) for r in provider_res)
+                }
+            return result
+        
+        gemini_by_provider = analyze_by_provider(gemini_parsed, 'Gemini')
+        claude_by_provider = analyze_by_provider(claude_parsed, 'Claude')
+        
+        # AWS/GCP 분리 출력
+        print(f"\n   📊 AWS/GCP 분리 비교:")
+        print(f"   {'─'*60}")
+        
+        for provider in ['AWS', 'GCP']:
+            print(f"\n   [{provider}]")
+            print(f"   {'항목':<20} {'Gemini':>15} {'Claude':>15}")
+            print(f"   {'─'*50}")
+            
+            g = gemini_by_provider[provider] if gemini_by_provider else {}
+            c = claude_by_provider[provider] if claude_by_provider else {}
+            
+            print(f"   {'분석 리소스 수':<20} {g.get('total', 0):>15} {c.get('total', 0):>15}")
+            print(f"   {'과다 프로비저닝':<20} {g.get('over_provisioned', 0):>15} {c.get('over_provisioned', 0):>15}")
+            print(f"   {'미사용 리소스':<20} {g.get('unused', 0):>15} {c.get('unused', 0):>15}")
+            print(f"   {'예상 절감액 ($/월)':<20} {g.get('savings', 0):>15,.2f} {c.get('savings', 0):>15,.2f}")
+        
+        print(f"   {'─'*60}")
         
         return self
     
